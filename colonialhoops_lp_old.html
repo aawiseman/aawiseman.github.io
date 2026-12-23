@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colonial Hoops — Hail to the Buff and Blue!</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: IM Fell DW Pica (400 regular & italic ONLY), Libre Baskerville (400, 700), Inter (400, 500, 600) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+DW+Pica:ital@0;1&family=Inter:wght@400;500;600&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Custom Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#002B5C',
+                        'navy-dark': '#001E42',
+                        buff: '#C8B584',
+                        parchment: '#F5F0E6',
+                        cream: '#FAF7F2',
+                    },
+                    fontFamily: {
+                        fell: ['"IM Fell DW Pica"', 'Georgia', 'serif'],
+                        heading: ['"Libre Baskerville"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Classic warm parchment background */
+        body {
+            background-color: #F5F0E6;
+            color: #002B5C;
+        }
+
+        /* Double-framed colonial card styling */
+        .colonial-card {
+            background-color: #FAF7F2;
+            border: 1px solid #C8B584;
+            outline: 1px solid rgba(200, 181, 132, 0.55);
+            outline-offset: -6px;
+            transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+        }
+
+        .colonial-card:hover {
+            transform: translateY(-4px);
+            border-color: #002B5C;
+            box-shadow: 0 14px 28px -10px rgba(0, 43, 92, 0.16), 0 4px 10px -4px rgba(200, 181, 132, 0.35);
+        }
+
+        /* Subtle ornamental horizontal divider */
+        .colonial-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .colonial-divider::before,
+        .colonial-divider::after {
+            content: "";
+            height: 1px;
+            width: 4rem;
+            background: linear-gradient(90deg, transparent, #C8B584, transparent);
+        }
+
+        @media (min-width: 640px) {
+            .colonial-divider::before,
+            .colonial-divider::after {
+                width: 6.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between bg-[#F5F0E6] text-[#002B5C]">
+
+    <!-- Main Centered Content -->
+    <main class="flex-grow flex flex-col items-center justify-center px-5 sm:px-8 py-12 sm:py-16">
+        <div class="w-full max-w-5xl mx-auto">
+
+            <!-- Header Section: IM Fell DW Pica (regular 400 & italic 400 only, normal tracking) -->
+            <header class="text-center mb-6 sm:mb-8">
+                <h1 class="font-fell italic font-normal text-5xl md:text-6xl text-[#002B5C] tracking-normal leading-tight">
+                    Colonial Hoops
+                </h1>
+                <p class="font-heading font-normal text-xl md:text-2xl text-[#002B5C]/80 tracking-normal mt-2">
+                    GW Basketball, Foggy Bottom, and Beyond
+                </p>
+                <!-- Subtle Decorative Buff Divider -->
+                <div class="colonial-divider mt-4" aria-hidden="true">
+                    <span class="text-[#C8B584] text-sm leading-none">&#9830;</span>
+                </div>
+                <p class="font-heading italic font-normal text-lg md:text-xl text-[#9A824C] tracking-normal mt-2.5">
+                    Hail to the Buff and Blue!
+                </p>
+            </header>
+
+            <!-- Three-Column Grid of Double-Framed Clickable Cards -->
+            <section aria-label="Colonial Hoops Links" class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                <!-- Card 1: Colonial Hoops Shirt Shop -->
+                <a href="https://colonialhoops.myspreadshop.com"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="colonial-card rounded-lg p-7 flex flex-col items-center text-center h-full group focus:outline-none focus:ring-2 focus:ring-[#002B5C] focus:ring-offset-2 focus:ring-offset-[#F5F0E6]">
+                    <!-- Side-by-Side Shirt Preview Images -->
+                    <div class="w-full h-28 grid grid-cols-2 gap-2.5 mb-5">
+                        <div class="h-full rounded-md border border-[#C8B584]/70 bg-white/90 p-1 flex items-center justify-center overflow-hidden group-hover:border-[#002B5C]/50 transition-colors">
+                            <img src="images/eastern-half-of-the-country-14-unisex-polycotton-t-shirt-2.jpg"
+                                 alt="Eastern Half of the Country 14 Conference grey t-shirt"
+                                 class="w-full h-full object-contain rounded"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/160x112/F5F0E6/002B5C?text=A14+Tee';">
+                        </div>
+                        <div class="h-full rounded-md border border-[#C8B584]/70 bg-white/90 p-1 flex items-center justify-center overflow-hidden group-hover:border-[#002B5C]/50 transition-colors">
+                            <img src="images/foggy-bottom-basketball-unisex-polycotton-t-shirt.jpg"
+                                 alt="Foggy Bottom Basketball cream t-shirt"
+                                 class="w-full h-full object-contain rounded"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/160x112/F5F0E6/002B5C?text=FBB+Tee';">
+                        </div>
+                    </div>
+                    <h2 class="font-heading font-bold text-lg text-[#002B5C] mb-2.5">
+                        Colonial Hoops Shirt Shop
+                    </h2>
+                    <p class="font-heading text-sm leading-relaxed text-slate-700 mb-6 flex-grow">
+                        GW-inspired tees, crewnecks, retro designs and more.
+                    </p>
+                    <span class="font-heading text-sm font-semibold text-[#002B5C] border-b border-[#C8B584] pb-0.5 group-hover:border-[#002B5C] transition-colors">
+                        Shop Colonial Hoops &rarr;
+                    </span>
+                </a>
+
+                <!-- Card 2: Shirtgood -->
+                <a href="https://shirtgoodhq.com"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="colonial-card rounded-lg p-7 flex flex-col items-center text-center h-full group focus:outline-none focus:ring-2 focus:ring-[#002B5C] focus:ring-offset-2 focus:ring-offset-[#F5F0E6]">
+                    <!-- Framed Shirtgood Logo Container -->
+                    <div class="w-full h-28 rounded-md border border-[#C8B584]/70 bg-white/90 p-2 flex items-center justify-center mb-5 overflow-hidden group-hover:border-[#002B5C]/50 transition-colors">
+                        <img src="images/Shirtgood_logo_rectangle.png"
+                             alt="Shirtgood Logo"
+                             class="w-full h-full object-contain rounded"
+                             onerror="this.onerror=null; this.src='https://placehold.co/240x112/E4573E/FFFFFF?text=Shirtgood';">
+                    </div>
+                    <h2 class="font-heading font-bold text-lg text-[#002B5C] mb-2.5">
+                        Shirtgood
+                    </h2>
+                    <p class="font-heading text-sm leading-relaxed text-slate-700 mb-6 flex-grow">
+                        Fun and local shirts, hats, stickers, sweatshirts etc., designed by me. <br><br>DC, Philly, PNW, college sports, baseball, USAID, funny stuff, eat the rich and much more.
+                    </p>
+                    <span class="font-heading text-sm font-semibold text-[#002B5C] border-b border-[#C8B584] pb-0.5 group-hover:border-[#002B5C] transition-colors">
+                        Visit Shirtgood &rarr;
+                    </span>
+                </a>
+
+                <!-- Card 3: Colonial Hoops Blog -->
+                <a href="https://colonialhoops.blogspot.com"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="colonial-card rounded-lg p-7 flex flex-col items-center text-center h-full group focus:outline-none focus:ring-2 focus:ring-[#002B5C] focus:ring-offset-2 focus:ring-offset-[#F5F0E6]">
+                    <!-- Framed Blog Logo Container -->
+                    <div class="w-full h-28 rounded-md border border-[#C8B584]/70 bg-white/90 p-2 flex items-center justify-center mb-5 overflow-hidden group-hover:border-[#002B5C]/50 transition-colors">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiISichfEeigiXRjw5MdkWbXPv3IujguL2o_KMnIX57RY55XxaZLyC4ZuW5XaCTkx-AulbQ1rYOFQURk8G5vlavdglKihpLYtx-jlRR-91Xn7_8u7FhkeQ8DU3JiOU01DAXTOxN0mJx1qA/w1600/gse_multipart65606.jpg"
+                             alt="Colonial Hoops Blog Logo"
+                             class="w-full h-full object-contain rounded"
+                             onerror="this.onerror=null; this.src='https://placehold.co/240x112/F5F0E6/002B5C?text=Colonial+Hoops';">
+                    </div>
+                    <h2 class="font-heading font-bold text-lg text-[#002B5C] mb-2.5">
+                        Colonial Hoops Blog
+                    </h2>
+                    <p class="font-heading text-sm leading-relaxed text-slate-700 mb-6 flex-grow">
+                        News, game recaps, analysis and commentary covering GW basketball. <br><br>(Sporadically updated. Mostly I am on Bluesky these days.)
+                    </p>
+                    <span class="font-heading text-sm font-semibold text-[#002B5C] border-b border-[#C8B584] pb-0.5 group-hover:border-[#002B5C] transition-colors">
+                        Visit the Blog &rarr;
+                    </span>
+                </a>                
+
+            </section>
+
+            <!-- Centered Tagline -->
+            <p class="font-heading text-sm sm:text-base text-[#002B5C]/85 text-center mt-10 sm:mt-12 leading-relaxed">
+                The original George Washington University basketball fan blog, since 2006. Go Revolutionaries!
+            </p>
+
+            <!-- Social Media Section -->
+            <section aria-label="Social Media Links" class="mt-8 sm:mt-10">
+                <div class="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10">
+
+                    <!-- Group 1: Colonial Hoops -->
+                    <div class="flex flex-col items-center gap-2.5">
+                        <span class="font-sans text-xs font-semibold uppercase tracking-wider text-[#002B5C]/70">
+                            Colonial Hoops
+                        </span>
+                        <div class="flex flex-wrap items-center justify-center gap-2.5">
+                            <a href="https://bsky.app/profile/colonialhoops.bsky.social"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 rounded-full border border-[#C8B584] bg-[#FAF7F2] px-4 py-1.5 font-heading text-sm font-medium text-[#002B5C] hover:bg-[#002B5C] hover:text-[#F5F0E6] transition-colors focus:outline-none focus:ring-2 focus:ring-[#002B5C] focus:ring-offset-2 focus:ring-offset-[#F5F0E6]">
+                                <!-- Bluesky Butterfly SVG Icon -->
+                                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 600 530" aria-hidden="true">
+                                    <path d="m135.72 44.03c66.496 49.921 138.02 151.14 164.28 205.46 26.262-54.316 97.782-155.54 164.28-205.46 47.98-36.021 125.72-63.892 125.72 24.795 0 17.712-10.155 148.79-16.111 170.07-20.703 73.984-96.144 92.854-163.25 81.433 117.3 19.964 147.14 86.092 82.697 152.22-122.39 125.59-175.91-31.511-189.63-71.766-2.514-7.3797-3.6904-10.832-3.7077-7.8964-0.0174-2.9357-1.1937 0.51669-3.7077 7.8964-13.714 40.255-67.233 197.36-189.63 71.766-64.444-66.128-34.605-132.26 82.697-152.22-67.108 11.421-142.55-7.4491-163.25-81.433-5.9562-21.282-16.111-152.36-16.111-170.07 0-88.687 77.742-60.816 125.72-24.795z"/>
+                                </svg>
+                                <span>Bluesky</span>
+                            </a>
+                            <a href="https://x.com/GWcolonialhoops"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 rounded-full border border-[#C8B584] bg-[#FAF7F2] px-4 py-1.5 font-heading text-sm font-medium text-[#002B5C] hover:bg-[#002B5C] hover:text-[#F5F0E6] transition-colors focus:outline-none focus:ring-2 focus:ring-[#002B5C] focus:ring-offset-2 focus:ring-offset-[#F5F0E6]">
+                                <!-- Classic Twitter Bird SVG Icon -->
+                                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                                </svg>
+                                <span>Twitter</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Vertical Divider (Desktop) -->
+                    <div class="hidden md:block w-px h-10 bg-[#C8B584]/60" aria-hidden="true"></div>
+
+                    <!-- Group 2: Shirtgood -->
+                    <div class="flex flex-col items-center gap-2.5">
+                        <span class="font-sans text-xs font-semibold uppercase tracking-wider text-[#002B5C]/70">
+                            Shirtgood
+                        </span>
+                        <div class="flex flex-wrap items-center justify-center gap-2.5">
+                            <a href="https://www.instagram.com/shirtgoodhq/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 rounded-full border border-[#C8B584] bg-[#FAF7F2] px-4 py-1.5 font-heading text-sm font-medium text-[#002B5C] hover:bg-[#002B5C] hover:text-[#F5F0E6] transition-colors focus:outline-none focus:ring-2 focus:ring-[#002B5C] focus:ring-offset-2 focus:ring-offset-[#F5F0E6]">
+                                <!-- Instagram SVG Icon -->
+                                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="https://bsky.app/profile/shirtgood.bsky.social"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 rounded-full border border-[#C8B584] bg-[#FAF7F2] px-4 py-1.5 font-heading text-sm font-medium text-[#002B5C] hover:bg-[#002B5C] hover:text-[#F5F0E6] transition-colors focus:outline-none focus:ring-2 focus:ring-[#002B5C] focus:ring-offset-2 focus:ring-offset-[#F5F0E6]">
+                                <!-- Bluesky Butterfly SVG Icon -->
+                                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 600 530" aria-hidden="true">
+                                    <path d="m135.72 44.03c66.496 49.921 138.02 151.14 164.28 205.46 26.262-54.316 97.782-155.54 164.28-205.46 47.98-36.021 125.72-63.892 125.72 24.795 0 17.712-10.155 148.79-16.111 170.07-20.703 73.984-96.144 92.854-163.25 81.433 117.3 19.964 147.14 86.092 82.697 152.22-122.39 125.59-175.91-31.511-189.63-71.766-2.514-7.3797-3.6904-10.832-3.7077-7.8964-0.0174-2.9357-1.1937 0.51669-3.7077 7.8964-13.714 40.255-67.233 197.36-189.63 71.766-64.444-66.128-34.605-132.26 82.697-152.22-67.108 11.421-142.55-7.4491-163.25-81.433-5.9562-21.282-16.111-152.36-16.111-170.07 0-88.687 77.742-60.816 125.72-24.795z"/>
+                                </svg>
+                                <span>Bluesky</span>
+                            </a>
+                            <a href="https://www.facebook.com/shirtgoodhq/"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="inline-flex items-center gap-2 rounded-full border border-[#C8B584] bg-[#FAF7F2] px-4 py-1.5 font-heading text-sm font-medium text-[#002B5C] hover:bg-[#002B5C] hover:text-[#F5F0E6] transition-colors focus:outline-none focus:ring-2 focus:ring-[#002B5C] focus:ring-offset-2 focus:ring-offset-[#F5F0E6]">
+                                <!-- Facebook SVG Icon -->
+                                <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                </svg>
+                                <span>Facebook</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Minimal Centered Footer -->
+    <footer class="py-8 px-5 text-center">
+        <div class="max-w-5xl mx-auto border-t border-[#C8B584]/50 pt-5">
+            <p class="font-sans text-xs sm:text-sm text-[#002B5C]/75">
+                &copy; Colonial Hoops and Shirtgood &bull; Hail to the Buff and Blue!
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
