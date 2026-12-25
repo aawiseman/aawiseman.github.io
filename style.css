@@ -77,16 +77,6 @@ h2 {
     cursor: pointer;
 }
 
-/* Subtitle Centered Under Face for Desktop & Mobile */
-.tebow-msg {
-    margin-top: 8px;
-    font-family: 'Neuton', serif;
-    font-size: 0.85rem;
-    font-weight: 400;
-    color: #cccccc;
-    text-align: center;
-}
-
 #footer {
     position: absolute;
     bottom: 0;
@@ -96,14 +86,32 @@ h2 {
 
 /* Mobile responsive adjustments */
 @media screen and (max-width: 768px) {
+    .container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 1.75rem; /* adds even vertical space between each block */
+        min-height: 100dvh;
+        padding-bottom: 3rem;
+    }
+
     h1 {
-        font-size: 1.9rem !important;
+        font-size: 2.1rem !important;
         line-height: 1.15 !important;
     }
 
     h2, #boldStuff {
-        font-size: 1.55rem !important;
-        line-height: 1.18 !important;
+        font-size: 1.65rem !important;
+        line-height: 1.2 !important;
+    }
+
+    .face-container {
+        margin: 1rem auto;
+    }
+
+    .tebow-msg {
+        margin-top: 16px;
+        font-size: 1.1rem;
     }
 }
 
@@ -112,4 +120,14 @@ h2 {
     #boldStuff.long-text {
         font-size: 80%;
     }
+}
+
+/* Subtitle Centered Under Face for Desktop & Mobile */
+.tebow-msg {
+    margin-top: 8px;
+    font-family: 'Neuton', serif;
+    font-size: 1.15rem;
+    font-weight: 400;
+    color: #cccccc;
+    text-align: center;
 }
